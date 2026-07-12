@@ -1,0 +1,44 @@
+{% extends 'main/base.html' %}
+{% block title %}Create Service | NetFix{% endblock %}
+{% block content %}
+  <section class="nf-section pt-5">
+    <div class="nf-shell">
+      <div class="row justify-content-center g-4">
+        <div class="col-12 col-lg-8">
+          <div class="nf-form-panel">
+            <h1 class="nf-form-panel__title">Publish a new service</h1>
+            <p class="nf-form-panel__subtitle">Share your expertise and reach customers who value reliable, transparent providers.</p>
+            <form method="POST" novalidate>
+              {% csrf_token %}
+              {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+              <div class="row g-3">
+                {% for field in form %}
+                  <div class="col-12{% if field.name == 'name' or field.name == 'field' or field.name == 'price_hour' %} col-md-6{% endif %}">
+                    {% with help=field.help_text required=field.field.required %}
+                      <div class="nf-form-field{% if field.errors %} nf-form-field--error{% endif %}">
+                        <div class="nf-form-field__header">
+                          <label class="nf-form-field__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                          {% if help %}
+                            <button type="button" class="nf-form-info" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ help|striptags }}" aria-label="{{ help|striptags }}">!</button>
+                          {% endif %}
+                        </div>
+                        {{ field }}
+                        {% if field.errors %}<div class="text-danger small mt-2">{{ field.errors }}</div>{% endif %}
+                        {% if help %}
+                          <div class="nf-form-hint">{{ help|safe }}</div>
+                        {% elif required %}
+                          <div class="nf-form-hint">Required</div>
+                        {% endif %}
+                      </div>
+                    {% endwith %}
+                  </div>
+                {% endfor %}
+              </div>
+              <button type="submit" class="btn btn-primary mt-4">Create service</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

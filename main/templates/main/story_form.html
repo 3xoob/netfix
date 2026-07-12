@@ -1,0 +1,42 @@
+{% extends 'main/base.html' %}
+{% block title %}Share Your Story | NetFix{% endblock %}
+
+{% block content %}
+  <section class="nf-section pt-5">
+    <div class="nf-shell">
+      <div class="row justify-content-center g-4">
+        <div class="col-12 col-lg-8 col-xl-7">
+          <div class="nf-form-panel">
+            <h1 class="nf-form-panel__title">Share your NetFix story</h1>
+            <p class="nf-form-panel__subtitle">Tell us what the challenge was, how NetFix helped, and the results. Our team will review and publish your story on the community board.</p>
+            <form method="POST" novalidate>
+              {% csrf_token %}
+              {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+              {% for field in form %}
+                {% with help=field.help_text %}
+                  <div class="nf-form-field mb-3{% if field.errors %} nf-form-field--error{% endif %}">
+                    <div class="nf-form-field__header">
+                      <label class="nf-form-field__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                      {% if help %}
+                        <button type="button" class="nf-form-info" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ help|striptags }}" aria-label="{{ help|striptags }}">!</button>
+                      {% endif %}
+                    </div>
+                    {{ field }}
+                    {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+                    {% if not help %}
+                      <div class="nf-form-hint">{% if field.field.required %}Required{% else %}Optional{% endif %}</div>
+                    {% endif %}
+                  </div>
+                {% endwith %}
+              {% endfor %}
+              <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
+                <button type="submit" class="btn btn-primary">Submit story</button>
+                <a class="btn btn-secondary" href="{% url 'main:home' %}">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

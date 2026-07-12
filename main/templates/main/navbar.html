@@ -1,0 +1,62 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg nf-navbar mt-4">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand text-uppercase d-flex align-items-center" href="{% url 'main:home' %}">
+      <img src="{% static 'images/logo-primary.png' %}" alt="NetFix" class="nf-logo" />
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nfNav" aria-controls="nfNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nfNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="{% url 'main:home' %}#hero">About</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Services
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="{% url 'services:services_list' %}">All Services</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:most_requested' %}">Most Requested</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'air-conditioner' %}">Air Conditioner</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'carpentry' %}">Carpentry</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'electricity' %}">Electricity</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'gardening' %}">Gardening</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'home-machines' %}">Home Machines</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'housekeeping' %}">Housekeeping</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'interior-design' %}">Interior Design</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'locks' %}">Locks</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'painting' %}">Painting</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'plumbing' %}">Plumbing</a></li>
+            <li><a class="dropdown-item" href="{% url 'services:services_field' 'water-heaters' %}">Water Heaters</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'main:home' %}#case-studies">Case Studies</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'main:home' %}#stories">Insights</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'main:home' %}#contact">Contact</a></li>
+      </ul>
+
+      <div class="nf-navbar__actions d-flex flex-column flex-lg-row align-items-lg-center gap-3 ms-lg-4 mt-3 mt-lg-0">
+        <form class="nf-search-form d-none d-lg-flex align-items-center" action="{% url 'services:search' %}" method="get">
+          <label for="nav-search" class="visually-hidden">Search NetFix</label>
+          <input id="nav-search" type="search" name="q" placeholder="Search services" value="{{ request.GET.q|default_if_none:'' }}">
+          <button class="nf-icon-button" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+        <a href="{% url 'services:search' %}" class="nf-icon-button d-lg-none" aria-label="Search services">
+          <i class="bi bi-search"></i>
+        </a>
+        {% if request.user.is_authenticated %}
+          {% if request.user.is_customer %}
+            <a class="btn btn-secondary" href="{% url 'customer_profile' request.user.username %}">My Requests</a>
+          {% else %}
+            <a class="btn btn-secondary" href="{% url 'company_profile' request.user.username %}">My Services</a>
+          {% endif %}
+          <a class="btn btn-primary" href="{% url 'main:logout' %}">Logout</a>
+        {% else %}
+          <a class="btn btn-secondary" href="{% url 'users:login_user' %}">Login</a>
+          <a class="btn btn-primary" href="{% url 'users:register' %}">Join NetFix</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>

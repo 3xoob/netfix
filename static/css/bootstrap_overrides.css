@@ -1,0 +1,229 @@
+/* Bootstrap overrides following the NetFix design language */
+
+:root{
+  --nf-bg: #F7EBFF;
+  --nf-surface: #FFFFFF;
+  --nf-surface-strong: #F5F2FF;
+  --nf-surface-dark: #0A0234;
+  --nf-text: #07092D;
+  --nf-text-muted: #5B607A;
+  --nf-border: #E5E5F0;
+  --nf-gradient-start: #5C2EFB;
+  --nf-gradient-end: #056CF2;
+  --nf-primary: #2100FF;
+  --nf-accent: #BB24FF;
+  --nf-radius: 20px;
+  --nf-radius-lg: 30px;
+  --nf-radius-pill: 40px;
+  --nf-shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --nf-shadow-lg: 0 30px 80px rgba(61, 54, 145, 0.22);
+  --nf-grid-max: 1280px;
+  --nf-gradient: linear-gradient(135deg, var(--nf-gradient-start), var(--nf-gradient-end));
+  --nf-gradient-purple: linear-gradient(135deg, var(--nf-accent), var(--nf-gradient-start));
+
+  --bs-body-bg: var(--nf-bg);
+  --bs-body-color: var(--nf-text);
+  --bs-border-color: var(--nf-border);
+  --bs-card-cap-bg: transparent;
+  --bs-dropdown-bg: var(--nf-surface);
+  --bs-dropdown-link-hover-bg: rgba(92, 46, 251, 0.08);
+  --bs-link-color: var(--nf-primary);
+  --bs-link-hover-color: var(--nf-gradient-end);
+  --bs-heading-color: var(--nf-text);
+}
+
+body{
+  background: var(--nf-bg);
+  color: var(--nf-text);
+  font-family: "Manrope", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6{
+  font-family: "Outfit", "Manrope", "Roboto", sans-serif;
+  font-weight: 700;
+  color: var(--nf-text);
+}
+
+p, small, span, li{
+  color: var(--nf-text-muted);
+}
+
+a{ color: var(--nf-primary); text-decoration: none; }
+a:hover{ color: var(--nf-gradient-start); }
+
+.nf-shell{
+  max-width: var(--nf-grid-max);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Cards */
+.card{
+  background: var(--nf-surface);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-radius);
+  box-shadow: var(--nf-shadow-sm);
+  transition: transform .15s ease, box-shadow .3s ease;
+}
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: var(--nf-shadow-lg);
+}
+.card-title{
+  font-weight: 700;
+  color: var(--nf-text);
+}
+
+/* Buttons */
+.btn{
+  border-radius: var(--nf-radius-pill);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.65rem 1.6rem;
+}
+.btn-primary{
+  background-image: var(--nf-gradient);
+  border: none;
+  color: #fff;
+  box-shadow: 0 12px 25px rgba(92, 46, 251, 0.25);
+}
+.btn-primary:hover{
+  filter: brightness(1.05);
+  color: #fff;
+}
+.btn-outline-primary{
+  border-color: var(--nf-gradient-start);
+  color: var(--nf-gradient-start);
+  background: #fff;
+}
+.btn-outline-primary:hover{
+  background: var(--nf-gradient);
+  border-color: transparent;
+  color: #fff;
+}
+.btn-secondary{
+  background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(236,244,255,0.92));
+  color: var(--nf-text);
+  border-radius: var(--nf-radius-pill);
+  border: 1px solid rgba(92, 46, 251, 0.18);
+  box-shadow: 0 16px 36px rgba(62, 70, 140, 0.2);
+  transition: border-color .18s ease, box-shadow .18s ease, color .18s ease, filter .18s ease;
+}
+.btn-secondary:hover{
+  color: var(--nf-gradient-start);
+  border-color: rgba(92, 46, 251, 0.32);
+  box-shadow: 0 20px 42px rgba(62, 70, 140, 0.23);
+  filter: brightness(1.02);
+}
+.btn-secondary:focus{
+  color: var(--nf-gradient-start);
+  box-shadow: 0 0 0 3px rgba(92, 46, 251, 0.18), 0 16px 36px rgba(62, 70, 140, 0.22);
+}
+.btn-secondary:active{
+  filter: brightness(0.96);
+  box-shadow: 0 12px 28px rgba(62, 70, 140, 0.22);
+}
+
+/* Forms */
+.form-control, .form-select, .form-check-input{
+  border-radius: 16px;
+  border: 1px solid var(--nf-border);
+  background-color: #fff;
+  padding: 0.75rem 1rem;
+}
+.form-control:focus, .form-select:focus{
+  box-shadow: 0 0 0 3px rgba(92, 46, 251, 0.15);
+  border-color: var(--nf-gradient-start);
+}
+
+/* Pagination */
+.pagination .page-link{
+  border-radius: 16px;
+  border: 1px solid var(--nf-border);
+  color: var(--nf-text-muted);
+  padding: 0.55rem 1.1rem;
+}
+.pagination .page-link:hover{
+  color: var(--nf-primary);
+}
+.pagination .page-item.active .page-link{
+  background-image: var(--nf-gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* Alerts and badges */
+.alert{
+  border-radius: var(--nf-radius);
+  border: none;
+  box-shadow: var(--nf-shadow-sm);
+}
+.alert-info{
+  background: linear-gradient(130deg, rgba(187, 36, 255, 0.12), rgba(5, 108, 242, 0.12) 55%, rgba(92, 46, 251, 0.16));
+  border: 1px solid rgba(92, 46, 251, 0.18);
+  box-shadow: 0 16px 34px rgba(73, 51, 150, 0.18);
+  color: var(--nf-text);
+}
+.alert-info .alert-link{
+  color: var(--nf-gradient-start);
+}
+
+.badge{
+  border-radius: var(--nf-radius-pill);
+  padding: 0.45rem 0.85rem;
+}
+
+/* Dropdown */
+.dropdown-menu{
+  border-radius: 18px;
+  border: 1px solid var(--nf-border);
+  box-shadow: var(--nf-shadow-sm);
+  padding: 0.75rem 0;
+}
+.dropdown-item{
+  padding: 0.55rem 1.4rem;
+  font-weight: 500;
+}
+
+/* Offcanvas / navbar toggler */
+.navbar-toggler{
+  border-radius: 14px;
+  border: 1px solid rgba(92, 46, 251, 0.35);
+}
+
+.btn-link{
+  color: var(--nf-primary);
+  font-weight: 600;
+}
+
+.shadow-brand{
+  box-shadow: var(--nf-shadow-lg);
+}
+
+/* Utility */
+.text-gradient{
+  background-image: var(--nf-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-gradient-primary{
+  background-image: var(--nf-gradient);
+}
+.bg-surface{
+  background: var(--nf-surface);
+}
+.bg-surface-strong{
+  background: var(--nf-surface-strong);
+}
+.border-gradient{
+  border-image: var(--nf-gradient-purple) 1;
+}
+
+/* Media queries */
+@media (max-width: 767px){
+  .nf-shell{ padding: 0 12px; }
+  .btn{ width: 100%; justify-content: center; }
+}

@@ -1,0 +1,133 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+# Django stuff:
+*.log
+local_settings.py
+.db.sqlite3
+media
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*,cover
+*.py,cover
+# Environments
+.env
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+# IDE / editor directories and files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+# MacOS / Linux temp
+.DS_Store
+Thumbs.db
+# Migrations cache (keep actual migrations)
+**/migrations/__pycache__/
+# Static build artifacts
+staticfiles/
+# Pipenv/Poetry
+Pipfile.lock
+poetry.lock
+# pytest cache
+.pytest_cache/
+# Temporary
+*.tmp
+*.swp
+*.swo
+# Sensitive configuration
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.secret
+secrets.json
+credentials
+credentials.*
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.der
+*.crt
+*.cer
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+# Cloud and service credentials
+.aws/
+.ssh/
+.gnupg/
+service-account*.json
+serviceAccount*.json
+firebase-adminsdk*.json
+google-services.json
+GoogleService-Info.plist
+# Application-specific secret configuration
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Local.json
+application-local.properties
+application-prod.properties
+application-production.properties
+application-local.yml
+application-local.yaml
+# Databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.sql.gz
+*.dump
+*.bak
+# Dependencies
+node_modules/
+vendor/
+*.pyc
+# Build output
+dist/
+build/
+out/
+target/
+bin/
+obj/
+.next/
+.nuxt/
+.expo/
+coverage/
+# Logs and temporary files
+logs/
+tmp/
+temp/
+.cache/
+# Editors and operating systems
+# Environment and sensitive configuration
+secret.*
+# Private keys and certificates
+# Cloud credentials
+# Application configuration containing secrets
+# Local environment files
+.env.local
+.env.development
+.env.production
+.env.test
+# Local databases
+# Dependencies and build files
+# Editors and system files

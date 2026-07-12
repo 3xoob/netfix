@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+{% block title %}See you soon | NetFix{% endblock %}
+
+{% block content %}
+  <section class="nf-section pt-5">
+    <div class="nf-shell text-center">
+      <div class="nf-cta-bubble flex-column align-items-center text-center">
+        <span class="nf-section__kicker">You are signed out</span>
+        <h1 class="mb-3">Thanks for visiting NetFix.</h1>
+        <p class="mb-4">Your requests and service history are saved. Come back anytime to schedule new work or review reports.</p>
+        <div class="d-flex flex-column flex-sm-row gap-3">
+          <a class="btn btn-primary" href="{% url 'main:home' %}">Return to homepage</a>
+          <a class="btn btn-secondary" href="{% url 'users:login_user' %}">Login again</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

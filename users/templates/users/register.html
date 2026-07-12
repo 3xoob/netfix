@@ -1,0 +1,43 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Join NetFix | Choose Account Type{% endblock %}
+
+{% block content %}
+  <section class="nf-section pt-5">
+    <div class="nf-shell">
+      <div class="nf-section__header text-center">
+        <span class="nf-section__kicker">Get started</span>
+        <h1 class="nf-section__title">Who is joining NetFix today?</h1>
+        <p class="nf-section__subtitle mx-auto">Select the option that fits you best. You can manage multiple roles later inside your workspace.</p>
+      </div>
+      <div class="row g-4 justify-content-center">
+        <div class="col-12 col-md-6 col-lg-5">
+          <a class="nf-choice-card" href="{% url 'users:register_customer' %}">
+            <div class="nf-choice-card__media">
+              <img src="{% static 'images/register-customer.png' %}" alt="Customer" class="img-fluid" />
+            </div>
+            <div class="nf-choice-card__body">
+              <span class="nf-choice-card__label">For residents</span>
+              <h2>Customer account</h2>
+              <p>Book trusted experts, follow every visit, and rate outcomes with one dashboard.</p>
+              <span class="nf-choice-card__cta">Continue <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 col-md-6 col-lg-5">
+          <a class="nf-choice-card" href="{% url 'users:register_company' %}">
+            <div class="nf-choice-card__media">
+              <img src="{% static 'images/register-company.png' %}" alt="Company" class="img-fluid" />
+            </div>
+            <div class="nf-choice-card__body">
+              <span class="nf-choice-card__label">For professionals</span>
+              <h2>Company account</h2>
+              <p>Publish services, receive qualified leads, and manage ratings across your team.</p>
+              <span class="nf-choice-card__cta">Continue <i class="bi bi-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'main/base.html' %}
+{% block title %}{{ service.name }} | NetFix{% endblock %}
+{% block content %}
+  <section class="nf-section pt-5">
+    <div class="nf-shell">
+      <header class="nf-service-header mb-4">
+        <div class="d-flex flex-column flex-lg-row gap-4 justify-content-between align-items-lg-center">
+          <div>
+            <span class="badge bg-light text-dark mb-2">{{ service.field }}</span>
+            <h1 class="h2 text-white mb-3">{{ service.name }}</h1>
+            <p class="mb-0">{{ service.description }}</p>
+          </div>
+          <div class="text-lg-end">
+            <div class="price-pill mb-3"><i class="bi bi-cash"></i> {{ service.price_hour }}€ per hour</div>
+            <div><i class="bi bi-star-fill text-warning"></i> {{ service.rating }} / 5 overall</div>
+            <div class="text-white-50">Posted on {{ service.date|date:"F j, Y" }}</div>
+            <div class="text-white-50">Handled by <a class="text-white" href="{% url 'company_profile' service.company.user.username %}">{{ service.company.user.username }}</a></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-lg-8">
+          <article class="nf-service-detail">
+            <h2 class="h4">What’s included</h2>
+            <p>{{ service.description }}</p>
+            <ul class="nf-service-detail__list">
+              <li><i class="bi bi-check2-circle"></i> Certified professionals with insurance</li>
+              <li><i class="bi bi-check2-circle"></i> Visit summaries with photos and recommendations</li>
+              <li><i class="bi bi-check2-circle"></i> Transparent hourly pricing with materials add-ons</li>
+            </ul>
+            {% if request.user.is_customer %}
+              <a href="{% url 'services:request_service' service.id %}" class="btn btn-primary mt-3">Request this service</a>
+            {% else %}
+              <a href="{% url 'users:login_user' %}" class="btn btn-primary mt-3">Login to request</a>
+            {% endif %}
+
+          </article>
+        </div>
+        <div class="col-12 col-lg-4">
+          <aside class="nf-service-summary">
+            <h3 class="h5">Service snapshot</h3>
+            <ul class="nf-service-summary__list">
+              <li><i class="bi bi-alarm"></i> Typical visit: 2-4 hours</li>
+              <li><i class="bi bi-geo"></i> Operating zones: Lisbon & Porto</li>
+              <li><i class="bi bi-people"></i> Crew size: 2 specialists</li>
+              <li><i class="bi bi-shield-check"></i> Warranty: 30 days</li>
+            </ul>
+            <div class="nf-service-summary__cta">
+              <p class="mb-3">Need a tailored maintenance plan? Reach out directly to this provider.</p>
+              <a class="btn btn-outline-primary w-100" href="mailto:{{ service.company.user.email }}">Email the company</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section class="mt-5">
+        <h2 class="h4 mb-4">More from this company</h2>
+        {% if related_services %}
+          <div class="nf-service-grid">
+            {% for rs in related_services %}
+              <article class="nf-service-card">
+                <div class="d-flex justify-content-between align-items-start">
+                  <h3 class="h5 mb-0"><a href="{% url 'services:index' rs.id %}">{{ rs.name }}</a></h3>
+                  <span class="nf-service-card__badge"><i class="bi bi-cash-stack"></i> {{ rs.price_hour }}€/h</span>
+                </div>
+                <p>{{ rs.description|truncatechars:100 }}</p>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-secondary">No other services from this company yet.</div>
+        {% endif %}
+      </section>
+    </div>
+  </section>
+{% endblock %}
